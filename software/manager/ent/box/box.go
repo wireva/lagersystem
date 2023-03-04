@@ -4,6 +4,8 @@ package box
 
 import (
 	"time"
+
+	"entgo.io/ent"
 )
 
 const (
@@ -13,12 +15,14 @@ const (
 	FieldID = "id"
 	// FieldCreatedAt holds the string denoting the createdat field in the database.
 	FieldCreatedAt = "created_at"
+	// FieldUpdatedAt holds the string denoting the updatedat field in the database.
+	FieldUpdatedAt = "updated_at"
+	// FieldBoxId holds the string denoting the boxid field in the database.
+	FieldBoxId = "box_id"
 	// EdgeSections holds the string denoting the sections edge name in mutations.
 	EdgeSections = "sections"
 	// EdgePosition holds the string denoting the position edge name in mutations.
 	EdgePosition = "position"
-	// EdgeSystem holds the string denoting the system edge name in mutations.
-	EdgeSystem = "system"
 	// Table holds the table name of the box in the database.
 	Table = "boxes"
 	// SectionsTable is the table that holds the sections relation/edge.
@@ -35,25 +39,14 @@ const (
 	PositionInverseTable = "positions"
 	// PositionColumn is the table column denoting the position relation/edge.
 	PositionColumn = "box_position"
-	// SystemTable is the table that holds the system relation/edge.
-	SystemTable = "boxes"
-	// SystemInverseTable is the table name for the System entity.
-	// It exists in this package in order to avoid circular dependency with the "system" package.
-	SystemInverseTable = "systems"
-	// SystemColumn is the table column denoting the system relation/edge.
-	SystemColumn = "system_boxes"
 )
 
 // Columns holds all SQL columns for box fields.
 var Columns = []string{
 	FieldID,
 	FieldCreatedAt,
-}
-
-// ForeignKeys holds the SQL foreign-keys that are owned by the "boxes"
-// table and are not defined as standalone fields in the schema.
-var ForeignKeys = []string{
-	"system_boxes",
+	FieldUpdatedAt,
+	FieldBoxId,
 }
 
 // ValidColumn reports if the column name is valid (part of the table columns).
@@ -63,15 +56,18 @@ func ValidColumn(column string) bool {
 			return true
 		}
 	}
-	for i := range ForeignKeys {
-		if column == ForeignKeys[i] {
-			return true
-		}
-	}
 	return false
 }
 
+// Note that the variables below are initialized by the runtime
+// package on the initialization of the application. Therefore,
+// it should be imported in the main as follows:
+//
+//	import _ "github.com/wir3va/lagersystem/manager/ent/runtime"
 var (
+	Hooks [1]ent.Hook
 	// DefaultCreatedAt holds the default value on creation for the "createdAt" field.
 	DefaultCreatedAt func() time.Time
+	// DefaultUpdatedAt holds the default value on creation for the "updatedAt" field.
+	DefaultUpdatedAt func() time.Time
 )

@@ -1,11 +1,14 @@
 package schema
 
 import (
+	"context"
 	"time"
 
 	"entgo.io/ent"
 	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
+	gen "github.com/wir3va/lagersystem/manager/ent"
+	"github.com/wir3va/lagersystem/manager/ent/hook"
 )
 
 // Position holds the schema definition for the Position entity.
@@ -17,7 +20,8 @@ type Position struct {
 func (Position) Fields() []ent.Field {
 	return []ent.Field{
 		field.Time("createdAt").Default(time.Now),
-		field.Int("positionId").NonNegative().Unique(),
+		field.Time("updatedAt").Default(time.Now),
+		field.Int("positionId").Positive().Unique(),
 	}
 }
 
@@ -25,5 +29,22 @@ func (Position) Fields() []ent.Field {
 func (Position) Edges() []ent.Edge {
 	return []ent.Edge{
 		edge.From("storedBox", Box.Type).Ref("position").Unique(),
+		edge.From("warehouse", Warehouse.Type).Ref("positions").Unique(),
+	}
+}
+
+// Hooks of the Position.
+func (Position) Hooks() []ent.Hook {
+	return []ent.Hook{
+		// update updatedAt
+		hook.On(
+			func(next ent.Mutator) ent.Mutator {
+				return hook.PositionFunc(func(ctx context.Context, m *gen.PositionMutation) (ent.Value, error) {
+					m.SetUpdatedAt(time.Now())
+					return next.Mutate(ctx, m)
+				})
+			},
+			ent.OpUpdate|ent.OpUpdateOne,
+		),
 	}
 }
