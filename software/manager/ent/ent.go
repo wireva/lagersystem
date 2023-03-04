@@ -16,6 +16,7 @@ import (
 	"github.com/wir3va/lagersystem/manager/ent/position"
 	"github.com/wir3va/lagersystem/manager/ent/property"
 	"github.com/wir3va/lagersystem/manager/ent/section"
+	"github.com/wir3va/lagersystem/manager/ent/system"
 	"github.com/wir3va/lagersystem/manager/ent/tag"
 )
 
@@ -49,6 +50,7 @@ func columnChecker(table string) func(string) error {
 		position.Table: position.ValidColumn,
 		property.Table: property.ValidColumn,
 		section.Table:  section.ValidColumn,
+		system.Table:   system.ValidColumn,
 		tag.Table:      tag.ValidColumn,
 	}
 	check, ok := checks[table]
