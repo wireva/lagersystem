@@ -7,8 +7,8 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
-	gen "github.com/wir3va/lagersystem/manager/ent"
-	"github.com/wir3va/lagersystem/manager/ent/hook"
+	gen "github.com/wir3va/lagersystem/manager/ent/generated"
+	"github.com/wir3va/lagersystem/manager/ent/generated/hook"
 )
 
 // Section holds the schema definition for the Section entity.

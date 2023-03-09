@@ -13,11 +13,13 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/gofiber/fiber/v2/middleware/requestid"
 	_ "github.com/mattn/go-sqlite3"
-	_ "github.com/wir3va/lagersystem/manager/ent/runtime"
+
+	_ "github.com/wir3va/lagersystem/manager/ent/generated/runtime"
 	"github.com/wir3va/lagersystem/manager/typesense_wrapper"
 	"github.com/typesense/typesense-go/typesense/api"
 
-	"github.com/wir3va/lagersystem/manager/ent"
+	ent "github.com/wir3va/lagersystem/manager/ent/generated"
+
 	"github.com/wir3va/lagersystem/manager/handlers"
 )
 

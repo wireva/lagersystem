@@ -8,10 +8,10 @@ import (
 	"strconv"
 
 	"github.com/gofiber/fiber/v2"
-	"github.com/wir3va/lagersystem/manager/ent"
-	"github.com/wir3va/lagersystem/manager/ent/part"
-	"github.com/wir3va/lagersystem/manager/ent/property"
-	"github.com/wir3va/lagersystem/manager/ent/tag"
+	ent "github.com/wir3va/lagersystem/manager/ent/generated"
+	"github.com/wir3va/lagersystem/manager/ent/generated/part"
+	"github.com/wir3va/lagersystem/manager/ent/generated/property"
+	"github.com/wir3va/lagersystem/manager/ent/generated/tag"
 )
 
 type PropertyAddData struct {
